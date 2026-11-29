@@ -304,21 +304,6 @@ section h2{color:#6d28d9}
 <div id="admin-products" class="adminbox" style="display:none">
 <h3>🛍️ পণ্যের লিস্ট ও সিরিয়াল</h3>
 <p class="small">পণ্যের কার্ডে চাপ দিলেই সেটা খুলবে — নাম, ব্র্যান্ড, দাম, একক বদলান। সিরিয়াল বদলাতে কার্ডের <b>↑ ওপরে / ↓ নিচে</b> চাপুন।</p>
-<button class="ghost" id="priceToolsBtn" onclick="togglePriceTools()">⚙️ দামের সেটিংস দেখান</button>
-<div id="priceTools" style="display:none">
-<div class="adminbox" style="margin-bottom:10px">
-<b>💰 লাভের হার দিয়ে সব দাম একসাথে বসান</b><br>
-<label class="small">লাভের হার (%)</label>
-<input id="marginPct" type="number" min="0" placeholder="যেমন: ১০" style="width:120px;display:inline-block">
-<button class="gold" onclick="applyMargin(this)">সব পণ্যের খুচরা দাম বসান</button>
-<p class="small">পাইকারি দাম আছে এমন সব পণ্যের খুচরা দাম = পাইকারি × (১০০+হার)% হবে (নিকটতম টাকায়)। কোনো পণ্যের দাম আলাদা করে বদলাতে চাইলে নিচে তার ঘরে লিখুন — সেটা আলাদাই থাকবে।</p>
-</div>
-<div class="adminbox" style="margin-bottom:10px">
-<b>👁️ কাস্টমারের দাম</b> — <span id="priceVisLabel"></span>
-<button class="primary" onclick="togglePrices()">এক ক্লিকে বদলান</button>
-<p class="small">চালু থাকলে সবাই দাম দেখবে — লগইন ছাড়াও; বন্ধ থাকলে কেউ দাম দেখবে না।</p>
-</div>
-</div>
 <input id="adminQ" placeholder="পণ্য খুঁজুন…" oninput="renderAdminProducts()">
 <button class="gold" onclick="addProduct()">+ নতুন পণ্য যোগ করুন</button>
 <button class="primary" id="priceListBtn" onclick="togglePriceList()">💰 দামের তালিকা</button>
@@ -340,14 +325,40 @@ section h2{color:#6d28d9}
 </div>
 
 <div id="admin-settings" class="adminbox" style="display:none">
-<h3>⚙️ দোকানের সেটিংস</h3>
-<label>দোকানের নাম</label><input id="sShop" onchange="saveSettings()">
-<label>কোম্পানির নাম</label><input id="sCompany" onchange="saveSettings()">
-<label>WhatsApp নম্বর (অর্ডার যাবে)</label><input id="sWa" onchange="saveSettings()">
-<label>ডেলিভারি চার্জ (টাকা) — ০ মানে ফ্রি</label><input id="sFee" type="number" min="0" onchange="saveSettings()">
-<label>🔒 প্রাইস লক (মাস) — সাবস্ক্রিপশনে অগ্রিম দিলে দাম এত মাস লক থাকবে</label><input id="sLockMonths" type="number" min="1" max="12" onchange="saveSettings()">
-<label>Facebook পেজের লিংক</label><input id="sFb" onchange="saveSettings()" placeholder="https://facebook.com/...">
+<h3>⚙️ সেটিংস</h3>
 <p class="small">বদলালেই সংরক্ষণ হয় আর কাস্টমারের কাছে কয়েক সেকেন্ডে লাইভ যায়। প্রকাশ শুধু অফলাইন ব্যাকআপ ফাইল আপডেট করে।</p>
+
+<h3 style="margin-top:18px">🏠 হোম সাজান</h3>
+<p class="small">কাস্টমার অ্যাপের হোম পাতায় যা দেখাবে — স্লোগান, আমাদের সম্পর্কে, সুবিধা, আর কোন অংশ দেখাবে।</p>
+<label>হোমের স্লোগান</label><input id="sSlogan" onchange="saveHomeSettings()">
+<h4 style="margin:14px 0 4px">📖 আমাদের সম্পর্কে</h4>
+<p class="small">কোনো লাইন খালি রাখলে বা লুকালে ওই লাইনটা হোমে দেখাবে না।</p>
+<label>🎯 লক্ষ্য</label><input id="abGoal" onchange="saveHomeSettings()">
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="abHideGoal" style="width:auto;height:auto" onchange="saveHomeSettings()"> লক্ষ্য লুকান</label>
+<label>💡 উদ্দেশ্য</label><input id="abPurpose" onchange="saveHomeSettings()">
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="abHidePurpose" style="width:auto;height:auto" onchange="saveHomeSettings()"> উদ্দেশ্য লুকান</label>
+<label>🚀 মিশন</label><input id="abMission" onchange="saveHomeSettings()">
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="abHideMission" style="width:auto;height:auto" onchange="saveHomeSettings()"> মিশন লুকান</label>
+<label>🔭 ভিশন</label><input id="abVision" onchange="saveHomeSettings()">
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="abHideVision" style="width:auto;height:auto" onchange="saveHomeSettings()"> ভিশন লুকান</label>
+<h4 style="margin:14px 0 4px">✨ সুবিধা (হোমে দেখাবে)</h4>
+<p class="small">শিরোনাম বা লেখা বদলাতে ঘরে লিখুন — বদলালেই সংরক্ষণ হয়। মুছতে 🗑️ দুইবার চাপুন।</p>
+<div id="homeBenefitsList"></div>
+<label>নতুন সুবিধার আইকন</label><input id="hbNewIcon" placeholder="যেমন: ⏰" style="width:90px">
+<label>শিরোনাম</label><input id="hbNewTitle" placeholder="যেমন: সময় বাঁচে">
+<label>লেখা</label><input id="hbNewText" placeholder="যেমন: বাজারে যাওয়ার দরকার নেই।">
+<button class="gold" onclick="addHomeBenefit()">➕ সুবিধা যোগ করুন</button>
+<p id="hbMsg" class="small"></p>
+<h4 style="margin:14px 0 4px">👁️ হোমের অংশ দেখান / লুকান</h4>
+<p class="small">টিক উঠিয়ে দিলে ওই অংশটা হোমে দেখাবে না।</p>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsHero" style="width:auto;height:auto" onchange="saveHomeSettings()"> হিরো — স্লোগান</label>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsCycle" style="width:auto;height:auto" onchange="saveHomeSettings()"> অর্ডারের চক্র (মাসের ২৫–৩০ তারিখ)</label>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsSpecials" style="width:auto;height:auto" onchange="saveHomeSettings()"> স্পেশাল প্যাকেজ</label>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsPackages" style="width:auto;height:auto" onchange="saveHomeSettings()"> প্যাকেজ</label>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsOffers" style="width:auto;height:auto" onchange="saveHomeSettings()"> অফার</label>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsBenefits" style="width:auto;height:auto" onchange="saveHomeSettings()"> সুবিধা</label>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsAbout" style="width:auto;height:auto" onchange="saveHomeSettings()"> আমাদের সম্পর্কে</label>
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="hsPrize" style="width:auto;height:auto" onchange="saveHomeSettings()"> পুরস্কার ব্যানার</label>
 <h3 style="margin-top:18px">📦 প্যাকেজ সিস্টেম</h3>
 <p class="small">অর্ডার আর ডেলিভারির সময়, সর্বনিম্ন অর্ডার আর ব্র্যান্ড বদলানোর নিয়ম — কাস্টমার অ্যাপ (v76) এগুলোই পড়ে।</p>
 <label>অর্ডার শুরু (মাসের তারিখ)</label><input id="sOrderStart" type="number" min="1" max="31" onchange="saveSettings()">
@@ -359,6 +370,19 @@ section h2{color:#6d28d9}
 <label>নিজের প্যাকেজে সর্বনিম্ন মোট (৳)</label><input id="sByoMinAmt" type="number" min="0" onchange="saveSettings()">
 <label>নিজের প্যাকেজে সর্বনিম্ন পণ্য (টি)</label><input id="sByoMinItems" type="number" min="1" onchange="saveSettings()">
 <label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="sBrandDefault" style="width:auto;height:auto" onchange="saveSettings()"> ব্র্যান্ড বদলানো যাবে (সব পণ্যের জন্য ডিফল্ট — চালু না থাকলে শুধু যেসব পণ্যে আলাদা করে চালু করা আছে সেগুলোতেই ব্র্যান্ড বদলানো যাবে)</label>
+
+<h3 style="margin-top:18px">🔒 প্রাইস লক</h3>
+<p class="small">অগ্রিম দিলে দাম কত মাস লক থাকবে।</p>
+<label>🔒 প্রাইস লক (মাস) — সাবস্ক্রিপশনে অগ্রিম দিলে দাম এত মাস লক থাকবে</label><input id="sLockMonths" type="number" min="1" max="12" onchange="saveSettings()">
+<h3 style="margin-top:18px">🎉 অফার</h3>
+<p class="small">কাস্টমার অ্যাপের দোকান ট্যাবে সোনালি জায়গায় দেখাবে। অফার বন্ধ করতে "বন্ধ করুন" চাপুন — মুছে ফেলার দরকার নেই।</p>
+<label>অফারের শিরোনাম</label><input id="ofTitle" placeholder="যেমন: প্যাকেজে ডেলিভারি ফ্রি">
+<label>অফারের লেখা</label><input id="ofText" placeholder="যেমন: ৳২,০০০+ অর্ডারে ডেলিভারি চার্জ একদম ফ্রি!">
+<label>শুরুর তারিখ (না বসালে এখন থেকেই)</label><input id="ofStart" type="date">
+<label>শেষের তারিখ (না বসালে মেয়াদ নেই)</label><input id="ofEnd" type="date">
+<button class="gold" onclick="addOffer()">➕ অফার যোগ করুন</button>
+<p id="ofMsg" class="small"></p>
+<div id="offerList"></div>
 <h3 style="margin-top:18px">🎟️ কুপন কোড</h3>
 <p class="small">কাস্টমার কার্টে এই কোড লিখলে ছাড় পাবে। কোড বন্ধ করতে চাইলে "বন্ধ করুন" চাপুন — মুছে ফেলার দরকার নেই।</p>
 <label>কোড (বড় অক্ষরে লিখুন)</label><input id="cpCode" placeholder="যেমন: MASIK10">
@@ -378,15 +402,32 @@ section h2{color:#6d28d9}
 <p id="btMsg" class="small"></p>
 <p id="btMargin" class="small"></p>
 <div id="bulkTierList"></div>
-<h3 style="margin-top:18px">🎉 অফার</h3>
-<p class="small">কাস্টমার অ্যাপের দোকান ট্যাবে সোনালি জায়গায় দেখাবে। অফার বন্ধ করতে "বন্ধ করুন" চাপুন — মুছে ফেলার দরকার নেই।</p>
-<label>অফারের শিরোনাম</label><input id="ofTitle" placeholder="যেমন: প্যাকেজে ডেলিভারি ফ্রি">
-<label>অফারের লেখা</label><input id="ofText" placeholder="যেমন: ৳২,০০০+ অর্ডারে ডেলিভারি চার্জ একদম ফ্রি!">
-<label>শুরুর তারিখ (না বসালে এখন থেকেই)</label><input id="ofStart" type="date">
-<label>শেষের তারিখ (না বসালে মেয়াদ নেই)</label><input id="ofEnd" type="date">
-<button class="gold" onclick="addOffer()">➕ অফার যোগ করুন</button>
-<p id="ofMsg" class="small"></p>
-<div id="offerList"></div>
+
+<h3 style="margin-top:18px">💰 দামের তালিকা / মার্জিন</h3>
+<p class="small">পাইকারি দাম থেকে খুচরা দাম বসান, আর কাস্টমার দাম দেখবে কি না ঠিক করুন।</p>
+
+<div class="adminbox" style="margin-bottom:10px">
+<b>💰 লাভের হার দিয়ে সব দাম একসাথে বসান</b><br>
+<label class="small">লাভের হার (%)</label>
+<input id="marginPct" type="number" min="0" placeholder="যেমন: ১০" style="width:120px;display:inline-block">
+<button class="gold" onclick="applyMargin(this)">সব পণ্যের খুচরা দাম বসান</button>
+<p class="small">পাইকারি দাম আছে এমন সব পণ্যের খুচরা দাম = পাইকারি × (১০০+হার)% হবে (নিকটতম টাকায়)। কোনো পণ্যের দাম আলাদা করে বদলাতে চাইলে নিচে তার ঘরে লিখুন — সেটা আলাদাই থাকবে।</p>
+</div>
+<div class="adminbox" style="margin-bottom:10px">
+<b>👁️ কাস্টমারের দাম</b> — <span id="priceVisLabel"></span>
+<button class="primary" onclick="togglePrices()">এক ক্লিকে বদলান</button>
+<p class="small">চালু থাকলে সবাই দাম দেখবে — লগইন ছাড়াও; বন্ধ থাকলে কেউ দাম দেখবে না।</p>
+</div>
+
+<h3 style="margin-top:18px">🚚 ডেলিভারি চার্জ</h3>
+<p class="small">০ মানে ফ্রি ডেলিভারি।</p>
+<label>ডেলিভারি চার্জ (টাকা) — ০ মানে ফ্রি</label><input id="sFee" type="number" min="0" onchange="saveSettings()">
+
+<h3 style="margin-top:18px">🏪 দোকানের তথ্য</h3>
+<label>দোকানের নাম</label><input id="sShop" onchange="saveSettings()">
+<label>কোম্পানির নাম</label><input id="sCompany" onchange="saveSettings()">
+<label>WhatsApp নম্বর (অর্ডার যাবে)</label><input id="sWa" onchange="saveSettings()">
+<label>Facebook পেজের লিংক</label><input id="sFb" onchange="saveSettings()" placeholder="https://facebook.com/...">
 <h3 style="margin-top:18px">🔒 অ্যাডমিন নিরাপত্তা</h3>
 <p class="small">সব ডিভাইস থেকে লগআউট করলে এই ফোনসহ সব ফোন/কম্পিউটারে অ্যাডমিন খুলতে আবার PIN দিতে হবে। ফোন হারালে বা অন্য কেউ অ্যাডমিন খুলে ফেললে এটা চাপুন।</p>
 <button class="danger" onclick="revokeAllAdminSessions(this)">🚪 সব ডিভাইস থেকে লগআউট</button>
@@ -766,6 +807,7 @@ async function openAdmin(){
   document.getElementById("sWa").value=DRAFT.whatsapp||"";
   document.getElementById("sFee").value=DRAFT.delivery_fee_taka||0;
   fillPkgSettings();
+  fillHomeSettings();
   var __lm=document.getElementById("sLockMonths"); if(__lm) __lm.value=DRAFT.lock_months||3;
   var __fb=document.getElementById("sFb"); if(__fb) __fb.value=DRAFT.facebook_url||"";
   document.getElementById("ghToken").value=localStorage.getItem("mb-gh-token")||"";
@@ -839,7 +881,7 @@ function showAdminTab(t, force){
   var doLoad=force || isReTap || !fresh;
   if(doLoad) __tabLastLoad[t]=Date.now();
   if(t==="dashboard" && doLoad) loadDashboard();
-  if(t==="settings" && doLoad){ loadCoupons(); loadBulkTiers(); renderOffersAdmin(); }
+  if(t==="settings" && doLoad){ loadCoupons(); loadBulkTiers(); renderOffersAdmin(); fillHomeSettings(); }
   if(t==="products"){ renderAdminProducts(); loadProductRatingsAdmin(); }
   if(t==="daily") renderDailyList();
   if(t==="analytics" && doLoad) loadAnalytics();
@@ -1167,12 +1209,6 @@ async function revokeAllAdminSessions(btn){
 }
 function updatePriceVisLabel(){ var el=document.getElementById("priceVisLabel"); if(!el) return; el.textContent=(DRAFT.show_prices!==false)?"দেখানো হচ্ছে (সবাই দাম দেখবে — লগইন ছাড়াও)":"লুকানো আছে (কেউ দাম দেখবে না)"; }
 function togglePrices(){ if(!DRAFT) return; DRAFT.show_prices=(DRAFT.show_prices===false)?true:false; saveDraft(); updatePriceVisLabel(); }
-function togglePriceTools(){
-  var t=document.getElementById("priceTools"); if(!t) return;
-  var open=t.style.display!=="none";
-  t.style.display=open?"none":"block";
-  var b=document.getElementById("priceToolsBtn"); if(b) b.textContent=open?"⚙️ দামের সেটিংস দেখান":"⚙️ দামের সেটিংস লুকান";
-}
 function applyMargin(btn){
   if(btn && !btn.dataset.armed){ btn.dataset.armed="1"; btn.dataset.origText=btn.textContent; btn.textContent="⚠️ নিশ্চিত? সব দাম বদলাবে"; setTimeout(function(){ if(btn.isConnected){ delete btn.dataset.armed; btn.textContent=btn.dataset.origText; } }, 5000); return; }
   var pct=parseFloat(document.getElementById("marginPct").value)||0;
@@ -1395,6 +1431,140 @@ function setGroupBrandChange(gid, on){
   DRAFT.brand_change_groups[name]={brand_change_allowed:!!on};
   DRAFT.product_groups[name]={brand_change_allowed:!!on};
   saveDraft(); renderAdminProducts();
+}
+// Admin v58 — Home manager (slogan / about / benefits / section visibility).
+// Writes ONLY DRAFT.slogan, DRAFT.about, DRAFT.about_hidden,
+// DRAFT.home_benefits, DRAFT.home_sections, via the existing saveDraft path.
+// Display helpers never write to DRAFT: when the draft has no values yet the
+// contract defaults are shown, and they reach the live draft only on save.
+var HOME_DEFAULT_SLOGAN="পুরো মাসের বাজার একসাথে আপনার দরজায়";
+var HOME_DEFAULT_ABOUT={goal:"প্রতিটি পরিবারের পুরো মাসের বাজার একসাথে, ঘরে বসে পৌঁছে দেওয়া।",purpose:"বাজারে যাওয়ার সময় বাঁচানো — প্রবাসীর পরিবার, চাকরিজীবী পরিবার আর ব্যস্ত ব্যবসায়ীদের জন্য।",mission:"সঠিক পণ্য, সঠিক ওজন, সঠিক দামে — মাসের বাজার আপনার দরজায়।",vision:"হবিগঞ্জের প্রতিটি পরিবারের মাসের বাজার হবে এক ক্লিকের কাজ।"};
+var HOME_DEFAULT_BENEFITS=[
+{id:"b-time",icon:"⏰",title:"সময় বাঁচে",text:"বাজারে যাওয়ার দরকার নেই — মাসের বাজার ঘরে বসেই।"},
+{id:"b-together",icon:"📦",title:"পুরো মাসের বাজার একসাথে",text:"এক অর্ডারে পুরো মাসের সব পণ্য।"},
+{id:"b-custom",icon:"✏️",title:"প্যাকেজ নিজের মতো সাজান",text:"পণ্য যোগ-বিয়োগ করুন, ব্র্যান্ড বদলান।"},
+{id:"b-lock",icon:"🔒",title:"দাম লক",text:"৫০% অগ্রিম দিলে এই দাম ৩ মাস লক থাকবে।"},
+{id:"b-delivery",icon:"🚚",title:"ফ্রি ডেলিভারি",text:"প্যাকেজের ডেলিভারি একদম ফ্রি।"},
+{id:"b-phone",icon:"📞",title:"ফোনে অর্ডার",text:"অ্যাপ না পারলে ফোনে বা WhatsApp-এ অর্ডার করুন।"}
+];
+var HOME_DEFAULT_SECTIONS={hero:true,cycle:true,specials:true,packages:true,offers:true,benefits:true,about:true,prize:true};
+var HOME_ABOUT_KEYS=["goal","purpose","mission","vision"];
+var HOME_SECTION_KEYS=["hero","cycle","specials","packages","offers","benefits","about","prize"];
+var HOME_SECTION_IDS={hero:"hsHero",cycle:"hsCycle",specials:"hsSpecials",packages:"hsPackages",offers:"hsOffers",benefits:"hsBenefits",about:"hsAbout",prize:"hsPrize"};
+var HOME_ABOUT_IDS={goal:"abGoal",purpose:"abPurpose",mission:"abMission",vision:"abVision"};
+var HOME_ABOUT_HIDE_IDS={goal:"abHideGoal",purpose:"abHidePurpose",mission:"abHideMission",vision:"abHideVision"};
+function homeAboutView(){
+  var out={}; var cur=(DRAFT&&DRAFT.about)||{};
+  HOME_ABOUT_KEYS.forEach(function(k){ out[k]=(typeof cur[k]==="string")?cur[k]:HOME_DEFAULT_ABOUT[k]; });
+  return out;
+}
+function homeAboutHidden(){
+  var out={}; var cur=(DRAFT&&DRAFT.about_hidden)||{};
+  HOME_ABOUT_KEYS.forEach(function(k){ out[k]=!!cur[k]; });
+  return out;
+}
+function homeSectionsView(){
+  var out={}; var cur=(DRAFT&&DRAFT.home_sections)||{};
+  HOME_SECTION_KEYS.forEach(function(k){ out[k]=(cur[k]===undefined||cur[k]===null)?true:!!cur[k]; });
+  return out;
+}
+function homeBenefitsView(){
+  if(DRAFT&&Array.isArray(DRAFT.home_benefits)&&DRAFT.home_benefits.length) return DRAFT.home_benefits;
+  return JSON.parse(JSON.stringify(HOME_DEFAULT_BENEFITS));
+}
+function ensureHomeBenefits(){
+  if(!DRAFT) return [];
+  if(!Array.isArray(DRAFT.home_benefits)||!DRAFT.home_benefits.length) DRAFT.home_benefits=JSON.parse(JSON.stringify(HOME_DEFAULT_BENEFITS));
+  return DRAFT.home_benefits;
+}
+function homeBenefitById(id){
+  var list=homeBenefitsView(); var found=null;
+  list.forEach(function(b){ if(b.id===id) found=b; });
+  return found;
+}
+function fillHomeSettings(){
+  if(!DRAFT) return;
+  var s=document.getElementById("sSlogan"); if(s) s.value=(typeof DRAFT.slogan==="string"&&DRAFT.slogan)?DRAFT.slogan:HOME_DEFAULT_SLOGAN;
+  var av=homeAboutView(), ah=homeAboutHidden();
+  HOME_ABOUT_KEYS.forEach(function(k){
+    var f=document.getElementById(HOME_ABOUT_IDS[k]); if(f) f.value=av[k];
+    var h=document.getElementById(HOME_ABOUT_HIDE_IDS[k]); if(h) h.checked=!!ah[k];
+  });
+  var sv=homeSectionsView();
+  HOME_SECTION_KEYS.forEach(function(k){
+    var c=document.getElementById(HOME_SECTION_IDS[k]); if(c) c.checked=!!sv[k];
+  });
+  renderHomeBenefits();
+}
+function saveHomeSettings(){
+  if(!DRAFT) return;
+  var s=document.getElementById("sSlogan");
+  var v=s?(s.value||"").trim():"";
+  DRAFT.slogan=v||HOME_DEFAULT_SLOGAN;
+  var about={}, hidden={};
+  HOME_ABOUT_KEYS.forEach(function(k){
+    var f=document.getElementById(HOME_ABOUT_IDS[k]); about[k]=f?(f.value||"").trim():"";
+    var h=document.getElementById(HOME_ABOUT_HIDE_IDS[k]); hidden[k]=h?!!h.checked:false;
+  });
+  DRAFT.about=about;
+  DRAFT.about_hidden=hidden;
+  var sec={};
+  HOME_SECTION_KEYS.forEach(function(k){
+    var c=document.getElementById(HOME_SECTION_IDS[k]); sec[k]=c?!!c.checked:true;
+  });
+  DRAFT.home_sections=sec;
+  saveDraft();
+}
+function renderHomeBenefits(){
+  var el=document.getElementById("homeBenefitsList"); if(!el) return;
+  var list=homeBenefitsView();
+  el.innerHTML=list.map(function(b){
+    var hid=!!b.hidden;
+    return '<div class="listrow"'+(hid?' style="opacity:.55;background:#f3f4f6"':'')+'><div class="n" style="flex:1"><input value="'+esc(b.icon||"")+'" style="width:52px;display:inline-block" onchange="setHomeBenefitField(\''+b.id+'\',\'icon\',this.value)"> <input value="'+esc(b.title||"")+'" style="width:150px;display:inline-block" onchange="setHomeBenefitField(\''+b.id+'\',\'title\',this.value)"><br><input value="'+esc(b.text||"")+'" style="width:100%;margin-top:4px" onchange="setHomeBenefitField(\''+b.id+'\',\'text\',this.value)"></div><div><button class="ghost" onclick="toggleHomeBenefit(\''+b.id+'\')">'+(hid?'▶️ দেখান':'⏸️ লুকান')+'</button> <button class="ghost" onclick="delHomeBenefit(\''+b.id+'\',this)">🗑️ মুছুন</button></div></div>';
+  }).join("")||'<p class="small">কোনো সুবিধা নেই — নিচে যোগ করুন।</p>';
+}
+function setHomeBenefitField(id, field, value){
+  if(!DRAFT) return;
+  var list=ensureHomeBenefits(); var b=null;
+  list.forEach(function(x){ if(x.id===id) b=x; });
+  if(!b) return;
+  if(field==="icon"||field==="title"||field==="text") b[field]=(value||"").trim();
+  saveDraft();
+}
+function toggleHomeBenefit(id){
+  if(!DRAFT) return;
+  var list=ensureHomeBenefits(); var b=null;
+  list.forEach(function(x){ if(x.id===id) b=x; });
+  if(!b) return;
+  b.hidden=!b.hidden;
+  saveDraft(); renderHomeBenefits();
+}
+var __hbSeq=0;
+function addHomeBenefit(){
+  if(!DRAFT) return;
+  var ic=document.getElementById("hbNewIcon"), ti=document.getElementById("hbNewTitle"), tx=document.getElementById("hbNewText"), msg=document.getElementById("hbMsg");
+  var title=ti?(ti.value||"").trim():"";
+  if(!title){ if(msg) msg.textContent="শিরোনাম লিখুন — যেমন: সময় বাঁচে।"; return; }
+  var list=ensureHomeBenefits();
+  list.push({id:"hb"+Date.now()+"-"+(++__hbSeq), icon:ic?(ic.value||"").trim()||"✨":"✨", title:title, text:tx?(tx.value||"").trim():""});
+  saveDraft(); renderHomeBenefits();
+  if(ic) ic.value=""; if(ti) ti.value=""; if(tx) tx.value="";
+  if(msg) msg.textContent="✅ সুবিধা যোগ হয়েছে।";
+}
+var __pendingDelBenefit=null, __pendingDelBenefitTimer=null;
+function delHomeBenefit(id, btn){
+  if(!DRAFT) return;
+  if(__pendingDelBenefit!==id){
+    __pendingDelBenefit=id;
+    if(btn){ btn.dataset.origText=btn.textContent; btn.textContent="⚠️ আবার চাপ দিন — মুছে যাবে"; }
+    __pendingDelBenefitTimer=setTimeout(function(){ __pendingDelBenefit=null; if(btn&&btn.isConnected){ btn.textContent=btn.dataset.origText||"🗑️ মুছুন"; } }, 5000);
+    return;
+  }
+  clearTimeout(__pendingDelBenefitTimer); __pendingDelBenefit=null;
+  if(btn) btn.textContent=btn.dataset.origText||"🗑️ মুছুন";
+  var list=ensureHomeBenefits();
+  DRAFT.home_benefits=list.filter(function(b){ return b.id!==id; });
+  saveDraft(); renderHomeBenefits();
 }
 function dailyOrderIds(){ if(!DRAFT) return []; if(!Array.isArray(DRAFT.daily_order)) return []; return DRAFT.daily_order; }
 function isDailyGid(gid){ return dailyOrderIds().indexOf(gid)>=0; }
