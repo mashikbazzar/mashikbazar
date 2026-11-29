@@ -74,6 +74,11 @@ h1{margin:0;font-size:21px;font-weight:800;color:#111827;white-space:nowrap;over
 .prizebanner{background:#fffbeb;border:1px solid #e8c96a;border-radius:14px;padding:10px;margin:12px 0;text-align:center;cursor:pointer}
 .prizebanner b{font-size:16px;color:#111}
 .prizebanner span{font-size:13px;color:#444;display:block;margin-top:2px}
+.homehero{background:#0a2a5e;color:#fff;border-radius:14px;padding:18px 16px 14px;text-align:center;margin:0 0 10px}
+.homehero h1{font-size:22px}
+.homehero p{font-size:13px;color:#ffd97a;margin-top:4px}
+.homeCall{display:block;background:#1a7a3a;color:#fff;text-align:center;text-decoration:none;padding:11px;border-radius:10px;font-weight:700;font-size:15px;margin:8px 0}
+.homeByoCard{background:#fff8e1;border:2px solid #d4a017;border-radius:14px;padding:12px;margin:10px 0;text-align:center}
 .crow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0}
 .ccat{color:#666;font-size:13px;white-space:nowrap}
 .card .brandsel{max-width:100%;width:100%}
@@ -308,7 +313,32 @@ footer{text-align:center;color:#6b7280;padding:16px 16px 90px;font-size:13px}
 <div id="list"></div>
 </div>
 
-<div id="tab-packages">
+<div id="tab-home">
+<div id="homeHero"></div>
+<div id="homeCycle"></div>
+<div id="homeCallWrap"><a class="homeCall" href="tel:01631421995">📞 কল করে অর্ডার করুন — ০১৬৩১৪২১৯৯৫</a></div>
+<div class="homeByoCard" id="homeByoCard"><button class="add" style="background:#1a7a3a;font-size:19px;padding:14px" onclick="openByo()">🧺 নিজের প্যাকেজ বানান</button><p class="small">নিজের পছন্দের পণ্য দিয়ে নিজের প্যাকেজ সাজান — কমপক্ষে ৫টা পণ্য, ৳১৫০০</p></div>
+<div id="homeSpecials"></div>
+<div id="homePkgs"></div>
+<div id="homeOffers"></div>
+<div id="homeBenefits"></div>
+<div id="homeAbout"></div>
+<div id="homePrizeWrap">
+<div class="prizebanner" onclick="document.getElementById('fbBox').scrollIntoView({behavior:'smooth'})">💡 <b>নতুন আইডিয়া দিন, পুরস্কার জিতুন!</b><span>আমাদের সেবা কেমন? অ্যাপটি কেমন হলে আপনি আরও ভালোভাবে ব্যবহার করতে পারতেন? আপনার আইডিয়া জানান — সেরা আইডিয়ার জন্য থাকছে পুরস্কার!</span></div>
+<section class="adminbox" id="fbBox"><h2>💬 মতামত</h2>
+<p>আপনার অভিযোগ, পরামর্শ বা নতুন আইডিয়া জানান — অ্যাডমিন দেখে সমাধান করবেন। নতুন আইডিয়া দিলে সেরা আইডিয়ার জন্য পুরস্কার আছে!</p>
+<label>আপনার নাম</label><input id="fbName" placeholder="নাম লিখুন">
+<label>মোবাইল নম্বর</label><input id="fbPhone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel">
+<label>ধরন</label>
+<select id="fbType"><option>অভিযোগ</option><option>পরামর্শ</option><option>নতুন আইডিয়া</option><option>নতুন পণ্য চাই</option></select>
+<label>আপনার বার্তা</label><textarea id="fbMsg" rows="4" placeholder="এখানে লিখুন…"></textarea>
+<button class="primary" style="width:100%" onclick="sendFeedback()">পাঠান</button>
+<p id="fbOut" class="small"></p>
+</section>
+</div>
+</div>
+
+<div id="tab-packages" style="display:none">
 <section><h2>📦 প্যাকেজ — পরিবার, কম্বো ও অনুষ্ঠান</h2>
 <div id="orderCyclePkg"></div>
 <p class="small">ট্যাবে চাপ দিলেই প্যাকেজের ভেতরের পণ্য দেখা যাবে। প্যাকেজে কোনো পণ্য না চাইলে মুছে দিন, পরিমাণ কমান-বাড়ান, নতুন পণ্য যোগ করুন — এটা শুধু আপনার প্যাকেজে বদলাবে, দোকানের আসল প্যাকেজ একই থাকবে।</p>
@@ -347,22 +377,6 @@ footer{text-align:center;color:#6b7280;padding:16px 16px 90px;font-size:13px}
 <p><button class="add" onclick="saveSubscribe()">✅ সাবস্ক্রিপশন চালু করুন</button> <button class="ghost" onclick="closeSubscribe()">বাতিল</button></p>
 <p id="subMsg" class="small"></p>
 </div>
-<section class="adminbox" id="aboutUs" style="margin-top:12px"><h3>আমাদের সম্পর্কে</h3>
-<p><b>লক্ষ্য:</b> প্রতিটি পরিবারের পুরো মাসের বাজার একসাথে, ঘরে বসে পৌঁছে দেওয়া।</p>
-<p><b>উদ্দেশ্য:</b> বাজারে যাওয়ার সময় বাঁচানো — প্রবাসীর পরিবার, চাকরিজীবী পরিবার আর ব্যস্ত ব্যবসায়ীদের জন্য।</p>
-<p><b>মিশন:</b> সঠিক পণ্য, সঠিক ওজন, সঠিক দামে — মাসের বাজার আপনার দরজায়।</p>
-<p><b>ভিশন:</b> হবিগঞ্জের প্রতিটি পরিবারের মাসের বাজার হবে এক ক্লিকের কাজ।</p></section>
-<div class="prizebanner" onclick="document.getElementById('fbBox').scrollIntoView({behavior:'smooth'})">💡 <b>নতুন আইডিয়া দিন, পুরস্কার জিতুন!</b><span>আমাদের সেবা কেমন? অ্যাপটি কেমন হলে আপনি আরও ভালোভাবে ব্যবহার করতে পারতেন? আপনার আইডিয়া জানান — সেরা আইডিয়ার জন্য থাকছে পুরস্কার!</span></div>
-<section class="adminbox" id="fbBox"><h2>💬 মতামত</h2>
-<p>আপনার অভিযোগ, পরামর্শ বা নতুন আইডিয়া জানান — অ্যাডমিন দেখে সমাধান করবেন। নতুন আইডিয়া দিলে সেরা আইডিয়ার জন্য পুরস্কার আছে!</p>
-<label>আপনার নাম</label><input id="fbName" placeholder="নাম লিখুন">
-<label>মোবাইল নম্বর</label><input id="fbPhone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel">
-<label>ধরন</label>
-<select id="fbType"><option>অভিযোগ</option><option>পরামর্শ</option><option>নতুন আইডিয়া</option><option>নতুন পণ্য চাই</option></select>
-<label>আপনার বার্তা</label><textarea id="fbMsg" rows="4" placeholder="এখানে লিখুন…"></textarea>
-<button class="primary" style="width:100%" onclick="sendFeedback()">পাঠান</button>
-<p id="fbOut" class="small"></p>
-</section>
 </div>
 
 <div id="tab-byo" style="display:none">
@@ -430,8 +444,8 @@ footer{text-align:center;color:#6b7280;padding:16px 16px 90px;font-size:13px}
 <div style="display:flex;gap:6px;padding:8px 12px calc(16px + env(safe-area-inset-bottom,0px))"><input id="chatInput" placeholder="এখানে লিখুন…" style="flex:1;margin:0" onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">পাঠান</button></div>
 </div>
 <nav class="bottomnav">
-<button id="nav-packages" class="on" onclick="showTab('packages')"><span class="navic">📦</span><span class="navlb">প্যাকেজ</span></button>
-<button id="nav-byo" onclick="showTab('byo')"><span class="navic">🧺</span><span class="navlb">নিজের প্যাকেজ</span></button>
+<button id="nav-home" class="on" onclick="showTab('home')"><span class="navic">🏠</span><span class="navlb">হোম</span></button>
+<button id="nav-packages" onclick="showTab('packages')"><span class="navic">📦</span><span class="navlb">প্যাকেজ</span></button>
 <button id="nav-offers" onclick="showTab('offers')"><span class="navic">🎉</span><span class="navlb">অফার</span></button>
 <button id="nav-orders" onclick="showTab('orders')"><span class="navic">📋</span><span class="navlb">আমার অর্ডার</span></button>
 </nav>
@@ -553,7 +567,7 @@ function brandSelectHtml(p, fnName, arg){
 }
 function chgCartBrand(oldId, newId){ oldId=parseInt(oldId,10); newId=parseInt(newId,10); if(oldId===newId||!cart[oldId]) return; cart[newId]=(cart[newId]||0)+cart[oldId]; delete cart[oldId]; saveCart(); renderCart(); renderShop(); }
 /* ---- back button: আগের পর্দায় যাবে, অ্যাপ থেকে বের হবে না ---- */
-var curTab="packages", __histInit=false, __inPop=false, __topView=null;
+var curTab="home", __histInit=false, __inPop=false, __topView=null;
 function __histPush(view, tab, rootTab){
   try{
     if(!__histInit){ history.replaceState({v:"root",tab:(rootTab!==undefined?rootTab:curTab)}, ""); __histInit=true; }
@@ -573,15 +587,15 @@ window.addEventListener("popstate", function(e){
   if(v!=="chat" && cp && cp.style.display==="flex") toggleChat(false);
   if(v!=="pkgDetail" && detailPkgId!==null) closePkgDetail(true);
   if(v!=="subBox" && subPkgId!==null) closeSubscribe(true);
-  showTab((st&&st.tab)||"packages");
+  showTab((st&&st.tab)||"home");
   __inPop=false;
 });
 function showTab(t){
-  if(t==="shop") t="packages";
+  if(t==="shop") t="home";
   var oldTab=curTab;
   if(t!==oldTab && !__inPop) __histPush("tab", t, oldTab);
   curTab=t;
-  ["shop","packages","byo","offers","cart","orders"].forEach(function(x){
+  ["shop","home","packages","byo","offers","cart","orders"].forEach(function(x){
     document.getElementById("tab-"+x).style.display = (x===t)?"block":"none";
     var nb=document.getElementById("nav-"+x); if(nb) nb.classList.toggle("on", x===t);
   });
@@ -589,6 +603,7 @@ function showTab(t){
   if(t==="orders") renderMyOrders();
   if(t==="byo") renderByo();
   if(t==="offers") renderOffers();
+  if(t==="home") renderHome();
   logVisit("tab", t);
 }
 function setView(v){ view="list"; renderShop(); }
@@ -763,6 +778,7 @@ function renderOrderCycle(){
   var txt="অর্ডার: মাসের "+bn(st.order_start_day)+"–"+bn(st.order_end_day)+" তারিখ · ডেলিভারি: "+bn(st.delivery_start_day)+"–"+bn(st.delivery_end_day)+" তারিখ";
   var a=document.getElementById("orderCycle"); if(a) a.innerHTML='<div style="background:#eef2f9;border:1px solid #c3d2e8;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;color:#0a2a5e">📅 '+txt+'</div>';
   var b=document.getElementById("orderCyclePkg"); if(b) b.innerHTML='<div style="background:#eef2f9;border:1px solid #c3d2e8;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;color:#0a2a5e">📅 '+txt+'</div>';
+  var c=document.getElementById("homeCycle"); if(c) c.innerHTML='<div style="background:#eef2f9;border:1px solid #c3d2e8;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;color:#0a2a5e">📅 '+txt+'</div>';
 }
 function applyPkgOnly(){
   if(!PKG_ONLY) return;
@@ -937,7 +953,7 @@ function renderShop(){
   }
   renderPkgs();
   loadProductRatings(); renderSpecials(); renderNeedCalc(); renderOffers();
-  renderOrderCycle(); applyPkgOnly();
+  renderOrderCycle(); renderHome(); applyPkgOnly();
 }
 function pkgCardHtml(pkg){
   var sc=pkg.scale?('<p class="small">📏 '+bn(pkg.scale.min)+'–'+bn(pkg.scale.max)+' '+pkg.scale.unit+' — সংখ্যা দিলেই পরিমাণ বদলাবে</p>'):"";
@@ -1351,14 +1367,102 @@ function offerWhen(o){
   if(o.end) return "📅 "+f(o.end)+" পর্যন্ত";
   return "";
 }
+/* ---- v79: Home tab (hero, cycle, BYO card, specials, family pkgs, offers preview, benefits, about) ---- */
+var HOME_BENEFIT_DEFAULTS=[
+ {id:"time", icon:"⏰", title:"সময় বাঁচে", text:"বাজারে যাওয়ার দরকার নেই — মাসের বাজার ঘরে বসেই।"},
+ {id:"fullmonth", icon:"📦", title:"পুরো মাসের বাজার একসাথে", text:"এক অর্ডারে পুরো মাসের সব পণ্য।"},
+ {id:"custom", icon:"✏️", title:"প্যাকেজ নিজের মতো সাজান", text:"পণ্য যোগ-বিয়োগ করুন, ব্র্যান্ড বদলান।"},
+ {id:"lock", icon:"🔒", title:"দাম লক", text:"৫০% অগ্রিম দিলে এই দাম ৩ মাস লক থাকবে।"},
+ {id:"freedel", icon:"🚚", title:"ফ্রি ডেলিভারি", text:"প্যাকেজের ডেলিভারি একদম ফ্রি।"},
+ {id:"phone", icon:"📞", title:"ফোনে অর্ডার", text:"অ্যাপ না পারলে ফোনে বা WhatsApp-এ অর্ডার করুন।"}
+];
+var HOME_ABOUT_DEFAULTS={goal:"প্রতিটি পরিবারের পুরো মাসের বাজার একসাথে, ঘরে বসে পৌঁছে দেওয়া।", purpose:"বাজারে যাওয়ার সময় বাঁচানো — প্রবাসীর পরিবার, চাকরিজীবী পরিবার আর ব্যস্ত ব্যবসায়ীদের জন্য।", mission:"সঠিক পণ্য, সঠিক ওজন, সঠিক দামে — মাসের বাজার আপনার দরজায়।", vision:"হবিগঞ্জের প্রতিটি পরিবারের মাসের বাজার হবে এক ক্লিকের কাজ।"};
+var HOME_SECTIONS_DEFAULT={hero:true, cycle:true, specials:true, packages:true, offers:true, benefits:true, about:true, prize:true};
+function homeData(k,d){ if(DATA&&DATA[k]!==undefined&&DATA[k]!==null) return DATA[k]; var s=DATA&&DATA.settings; if(s&&s[k]!==undefined&&s[k]!==null) return s[k]; return d; }
+function homeSlogan(){ var s=homeData("slogan",null); return (typeof s==="string"&&s.trim())?s:"পুরো মাসের বাজার একসাথে আপনার দরজায়"; }
+function homeAbout(){ var a=homeData("about",null); var d=HOME_ABOUT_DEFAULTS; if(!a||typeof a!=="object") return d; var h=homeData("about_hidden",null)||{}; var o={}; ["goal","purpose","mission","vision"].forEach(function(k){ var t=(typeof a[k]==="string")?a[k].trim():""; o[k]=(t&&!h[k])?a[k]:null; }); return o; }
+function homeBenefits(){ var b=homeData("home_benefits",null); if(!Array.isArray(b)||!b.length) return HOME_BENEFIT_DEFAULTS; return b.filter(function(x){ return x&&!x.hidden; }); }
+function homeSections(){ var s=homeData("home_sections",null); var d=HOME_SECTIONS_DEFAULT; if(!s||typeof s!=="object") return d; var o={}; Object.keys(d).forEach(function(k){ o[k]=(s[k]===undefined)?d[k]:!!s[k]; }); return o; }
+function homeSecOn(k){ return !!homeSections()[k]; }
+/* special -> BYO builder only (never a standalone retail order) */
+function specialAddToByo(gid){ byoAdd(gid); openByo(); }
+function homeSpecialRowHtml(gid){
+  var name=groupName(gid);
+  var v=selectedVariantG(gid);
+  if(!v) return "";
+  var priceHtml=canSeePrices()?(isKgPriced(v)?('<span class="sp-price">৳'+bn(perKgPrice(v))+' <span class="unit">/ কেজি</span></span> <span class="small">('+v.unit+' ৳'+bn(v.price_taka)+')</span>'):('<span class="sp-price">৳'+bn(v.price_taka)+' <span class="unit">/ '+v.unit+'</span></span>')):'<span class="small">দাম এখন দেখানো হচ্ছে না</span>';
+  return '<div class="sprow"><div class="pleft"><div class="pname"><span class="sp-star">⭐</span> '+esc(name)+'</div><div class="pmeta">'+(v.brand?esc(v.brand):"")+'</div></div><div class="pright"><div class="pprice">'+priceHtml+'</div></div><div class="pactline"><button class="addbtn" onclick="specialAddToByo('+gid+')">🧺 প্যাকেজে যোগ করুন</button></div></div>';
+}
+function renderHomeSpecials(){
+  var el=document.getElementById("homeSpecials"); if(!el) return;
+  if(!homeSecOn("specials")){ el.innerHTML=""; return; }
+  var gs=specialGroups();
+  if(!gs.length){ el.innerHTML=""; return; }
+  el.innerHTML='<section class="adminbox"><h3>⭐ স্পেশাল আইটেম</h3>'+gs.map(function(gid){ return homeSpecialRowHtml(gid); }).join("")+'<p class="small">স্পেশাল পণ্য প্যাকেজের সাথে যোগ হয় — আলাদা খুচরা অর্ডার নয়।</p></section>';
+}
+function renderHomeOffers(){
+  var el=document.getElementById("homeOffers"); if(!el) return;
+  if(!homeSecOn("offers")){ el.innerHTML=""; return; }
+  var list=(DATA.offers||[]).filter(offerActive);
+  if(!list.length){ el.innerHTML=""; return; }
+  el.innerHTML='<section class="adminbox"><h3>🎉 অফার</h3>'+list.map(function(o){
+    var w=offerWhen(o);
+    return '<div style="background:#fff8e1;border:1px solid #f0d48a;border-radius:10px;padding:10px;margin-top:8px"><b>'+esc(o.title||"")+'</b><div style="font-size:14px;color:#444">'+esc(o.text||"")+'</div>'+(w?'<div style="font-size:12px;color:#92400e">'+w+'</div>':"")+'</div>';
+  }).join("")+'<button class="gold" style="width:100%;margin-top:8px" onclick="showTab(\'offers\')">সব অফার দেখুন →</button></section>';
+}
+function renderHome(){
+  var sec=homeSections();
+  var hero=document.getElementById("homeHero");
+  if(hero){ hero.innerHTML=sec.hero?('<div class="homehero"><h1>'+esc((DATA.company||"নীড়")+" • "+(DATA.shop||"মাসিক বাজার"))+'</h1><p>'+esc(homeSlogan())+'</p></div>'):""; }
+  var cyc=document.getElementById("homeCycle");
+  if(cyc){ cyc.style.display=sec.cycle?"":"none"; }
+  var call=document.getElementById("homeCallWrap");
+  if(call){ call.style.display=sec.cycle?"":"none"; }
+  var sp=document.getElementById("homeSpecials");
+  if(sp){ renderHomeSpecials(); }
+  var pk=document.getElementById("homePkgs");
+  if(pk){
+    if(!sec.packages){ pk.innerHTML=""; }
+    else {
+      var fam=DATA.packages.filter(function(p){ return p.kind==="family"||!p.kind; }).sort(function(a,b){ return (a.size||0)-(b.size||0); });
+      pk.innerHTML='<section class="adminbox"><h3>👨‍👩‍👧 পরিবারের প্যাকেজ</h3><div class="pkgtabs">'+fam.map(function(p){ return '<button class="pkgtab" onclick="openPkgDetail('+p.id+')">'+pkgTabName(p)+'<span class="small">'+(canSeePrices()?('৳'+bn(pkgTotal(p))):(bn(pkgActiveItems(p).length)+'টি পণ্য'))+'</span></button>'; }).join("")+'</div></section>';
+    }
+  }
+  renderHomeOffers();
+  var ben=document.getElementById("homeBenefits");
+  if(ben){
+    if(!sec.benefits){ ben.innerHTML=""; }
+    else {
+      var bl=homeBenefits();
+      ben.innerHTML=bl.length?('<section class="adminbox"><h3>✨ অ্যাপের সুযোগ-সুবিধা</h3>'+bl.map(function(b){
+        return '<div style="display:flex;gap:10px;padding:9px 0;border-top:1px solid #eef1f4"><span style="font-size:20px;flex:none">'+esc(b.icon||"✨")+'</span><div><b>'+esc(b.title||"")+'</b><div class="small">'+esc(b.text||"")+'</div></div></div>';
+      }).join("")+'</section>'):"";
+    }
+  }
+  var ab=document.getElementById("homeAbout");
+  if(ab){
+    if(!sec.about){ ab.innerHTML=""; }
+    else {
+      var a=homeAbout();
+      var labels={goal:"লক্ষ্য", purpose:"উদ্দেশ্য", mission:"মিশন", vision:"ভিশন"};
+      var rows="";
+      ["goal","purpose","mission","vision"].forEach(function(k){ if(a[k]) rows+='<p><b>'+labels[k]+':</b> '+esc(a[k])+'</p>'; });
+      ab.innerHTML=rows?('<section class="adminbox"><h3>আমাদের সম্পর্কে</h3>'+rows+'</section>'):"";
+    }
+  }
+  var pz=document.getElementById("homePrizeWrap");
+  if(pz){ pz.style.display=sec.prize?"":"none"; }
+}
+
 function renderOffers(){
   var el=document.getElementById("offers"); if(!el) return;
   var list=(DATA.offers||[]).filter(offerActive);
-  if(!list.length){ el.innerHTML='<p class="small">এখন কোনো অফার নেই।</p>'; return; }
+  if(!list.length){ el.innerHTML='<p class="small">এখন কোনো অফার নেই।</p>'; renderHomeOffers(); return; }
   el.innerHTML='<div style="background:#fef3c7;border:2px solid #d4a017;border-radius:14px;padding:12px 14px;margin:0 0 10px"><div style="font-weight:800;color:#92400e;font-size:16px">🎉 অফার</div>'+list.map(function(o){
     var w=offerWhen(o);
     return '<div style="background:#fff;border-radius:10px;padding:10px;margin-top:8px"><b>'+esc(o.title||"")+'</b><div style="font-size:14px;color:#444">'+esc(o.text||"")+'</div>'+(w?'<div style="font-size:12px;color:#92400e">'+w+'</div>':"")+'</div>';
   }).join("")+'</div>';
+  renderHomeOffers();
 }
 function renderSpecials(){
   var el=document.getElementById("specials"); if(!el) return;
@@ -2066,7 +2170,7 @@ async function aiReply(q){
   }
   /* --- complaint / suggestion / idea --- */
   if(/(অভিযোগ|পরামর্শ|আইডিয়া|আইডিয়া|মতামত|সাজেশন)/.test(text)){
-    return "আপনার অভিযোগ, পরামর্শ বা নতুন আইডিয়া জানাতে পেজের নিচের মতামত ফরমে লিখুন — অ্যাডমিন দেখে সমাধান করবেন। সেরা আইডিয়ার জন্য পুরস্কারও আছে! 🎁<br><button class=\"primary\" onclick=\"document.getElementById('fbBox').scrollIntoView();toggleChat(false)\">মতামত লিখুন →</button>";
+    return "আপনার অভিযোগ, পরামর্শ বা নতুন আইডিয়া জানাতে পেজের নিচের মতামত ফরমে লিখুন — অ্যাডমিন দেখে সমাধান করবেন। সেরা আইডিয়ার জন্য পুরস্কারও আছে! 🎁<br><button class=\"primary\" onclick=\"showTab('home');document.getElementById('fbBox').scrollIntoView();toggleChat(false)\">মতামত লিখুন →</button>";
   }
   /* --- my order / order status --- */
   if(text.indexOf("আমার অর্ডার")>=0 || /(অর্ডার.*(কেমন|খবর|স্ট্যাটাস|অবস্থা))/.test(text) || /MB-[A-Z0-9]{6}/i.test(text)){
@@ -2209,7 +2313,7 @@ function doInstall(){
 if("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 showInstallBanner();
 // ---- in-app update: new version prompt (v56) ----
-var APP_VER_NUM=78;
+var APP_VER_NUM=79;
 setTimeout(function(){var s=document.getElementById("splash");if(!s)return;s.classList.add("hide");setTimeout(function(){s.remove();},500);},2000);
 var PENDING_VER=0;
 function showUpdateBanner(){ var b=document.getElementById("updateBanner"); if(b) b.style.display="block"; }
