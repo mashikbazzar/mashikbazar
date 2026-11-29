@@ -348,6 +348,17 @@ section h2{color:#6d28d9}
 <label>🔒 প্রাইস লক (মাস) — সাবস্ক্রিপশনে অগ্রিম দিলে দাম এত মাস লক থাকবে</label><input id="sLockMonths" type="number" min="1" max="12" onchange="saveSettings()">
 <label>Facebook পেজের লিংক</label><input id="sFb" onchange="saveSettings()" placeholder="https://facebook.com/...">
 <p class="small">বদলালেই সংরক্ষণ হয় আর কাস্টমারের কাছে কয়েক সেকেন্ডে লাইভ যায়। প্রকাশ শুধু অফলাইন ব্যাকআপ ফাইল আপডেট করে।</p>
+<h3 style="margin-top:18px">📦 প্যাকেজ সিস্টেম</h3>
+<p class="small">অর্ডার আর ডেলিভারির সময়, সর্বনিম্ন অর্ডার আর ব্র্যান্ড বদলানোর নিয়ম — কাস্টমার অ্যাপ (v76) এগুলোই পড়ে।</p>
+<label>অর্ডার শুরু (মাসের তারিখ)</label><input id="sOrderStart" type="number" min="1" max="31" onchange="saveSettings()">
+<label>অর্ডার শেষ (মাসের তারিখ)</label><input id="sOrderEnd" type="number" min="1" max="31" onchange="saveSettings()">
+<label>ডেলিভারি শুরু (মাসের তারিখ)</label><input id="sDelStart" type="number" min="1" max="31" onchange="saveSettings()">
+<label>ডেলিভারি শেষ (মাসের তারিখ)</label><input id="sDelEnd" type="number" min="1" max="31" onchange="saveSettings()">
+<label>অর্ডার বদলানো যাবে ডেলিভারির কত দিন আগে পর্যন্ত (দিন)</label><input id="sEditLock" type="number" min="1" max="7" onchange="saveSettings()">
+<label>পরিবারের প্যাকেজে সর্বনিম্ন মোট (৳)</label><input id="sFamMin" type="number" min="0" onchange="saveSettings()">
+<label>নিজের প্যাকেজে সর্বনিম্ন মোট (৳)</label><input id="sByoMinAmt" type="number" min="0" onchange="saveSettings()">
+<label>নিজের প্যাকেজে সর্বনিম্ন পণ্য (টি)</label><input id="sByoMinItems" type="number" min="1" onchange="saveSettings()">
+<label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="sBrandDefault" style="width:auto;height:auto" onchange="saveSettings()"> ব্র্যান্ড বদলানো যাবে (সব পণ্যের জন্য ডিফল্ট — চালু না থাকলে শুধু যেসব পণ্যে আলাদা করে চালু করা আছে সেগুলোতেই ব্র্যান্ড বদলানো যাবে)</label>
 <h3 style="margin-top:18px">🎟️ কুপন কোড</h3>
 <p class="small">কাস্টমার কার্টে এই কোড লিখলে ছাড় পাবে। কোড বন্ধ করতে চাইলে "বন্ধ করুন" চাপুন — মুছে ফেলার দরকার নেই।</p>
 <label>কোড (বড় অক্ষরে লিখুন)</label><input id="cpCode" placeholder="যেমন: MASIK10">
@@ -754,6 +765,7 @@ async function openAdmin(){
   document.getElementById("sCompany").value=DRAFT.company||"";
   document.getElementById("sWa").value=DRAFT.whatsapp||"";
   document.getElementById("sFee").value=DRAFT.delivery_fee_taka||0;
+  fillPkgSettings();
   var __lm=document.getElementById("sLockMonths"); if(__lm) __lm.value=DRAFT.lock_months||3;
   var __fb=document.getElementById("sFb"); if(__fb) __fb.value=DRAFT.facebook_url||"";
   document.getElementById("ghToken").value=localStorage.getItem("mb-gh-token")||"";
@@ -1123,6 +1135,16 @@ function saveSettings(){
   DRAFT.delivery_fee_taka=parseInt(document.getElementById("sFee").value||"0",10)||0;
   var lmEl=document.getElementById("sLockMonths"); if(lmEl){ var lm=parseInt(lmEl.value||"3",10)||3; DRAFT.lock_months=Math.max(1,Math.min(12,lm)); }
   var fbEl=document.getElementById("sFb"); if(fbEl) DRAFT.facebook_url=(fbEl.value||"").trim();
+  function cv(id,d,lo,hi){ var e=document.getElementById(id); if(!e) return d; var v=parseInt(e.value,10); if(isNaN(v)) return d; return Math.max(lo,Math.min(hi,v)); }
+  DRAFT.order_start_day=cv("sOrderStart",25,1,31);
+  DRAFT.order_end_day=cv("sOrderEnd",30,1,31);
+  DRAFT.delivery_start_day=cv("sDelStart",1,1,31);
+  DRAFT.delivery_end_day=cv("sDelEnd",5,1,31);
+  DRAFT.edit_lock_days=cv("sEditLock",3,1,7);
+  DRAFT.family_min_total=cv("sFamMin",5000,0,1000000);
+  DRAFT.byo_min_amount=cv("sByoMinAmt",1500,0,1000000);
+  DRAFT.byo_min_items=cv("sByoMinItems",5,1,100);
+  var bdEl=document.getElementById("sBrandDefault"); if(bdEl) DRAFT.brand_change_default=!!bdEl.checked;
   saveDraft();
 }
 var __revokeArmed=false, __revokeTimer=null;
@@ -1175,7 +1197,7 @@ function adminGroups(){
   var map={}, out=[];
   var pg=pendingProductGroup(); if(pg){ out.push(pg); map[pg.name]=pg; }
   DRAFT.products.forEach(function(p){
-    if(!map[p.name]){ map[p.name]={gid:p.id, name:p.name, category:p.category, vars:[]}; out.push(map[p.name]); }
+    if(!map[p.name]){ map[p.name]={gid:p.id, name:p.name, category:p.category, vars:[], brand_change_allowed:brandChangeAllowed(p.name)}; out.push(map[p.name]); }
     map[p.name].vars.push(p);
   });
   return out;
@@ -1284,6 +1306,7 @@ function renderGroupEdit(g){
   h+='<label>ক্যাটাগরি</label><select onchange="setGroupCategory('+g.gid+',this.value)">'+CATS.map(function(c){ return '<option '+(c===g.category?'selected':'')+'>'+c+'</option>'; }).join("")+'</select>';
   h+='<label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" style="width:auto;height:auto" '+(g.vars.some(function(v){ return v.special; })?'checked':'')+' onchange="setGroupSpecial('+g.gid+',this.checked)"> ⭐ স্পেশাল আইটেম হিসেবে দেখান (কাস্টমার অ্যাপে সবার ওপরে দেখাবে)</label>';
   h+='<label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" style="width:auto;height:auto" '+(isDailyGid(g.gid)?'checked':'')+' onchange="setGroupDaily('+g.gid+',this.checked)"> 🌅 দৈনন্দিন ব্যবহারিক পণ্য হিসেবে দেখান (কাস্টমার অ্যাপে দৈনন্দিন তালিকায় দেখাবে)</label>';
+  h+='<label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" style="width:auto;height:auto" '+(brandChangeAllowed(g.name)?'checked':'')+' onchange="setGroupBrandChange('+g.gid+',this.checked)"> 🔀 ব্র্যান্ড বদলানো যাবে (চালু থাকলে কাস্টমার এই পণ্যের প্যাকেজ লাইনে ব্র্যান্ড বদলাতে পারবে)</label>';
   h+='<h4>ব্র্যান্ড ও দাম</h4>';
   g.vars.forEach(function(p){
     h+='<div class="vcard">';
@@ -1312,6 +1335,8 @@ function renameGroup(gid, newName){
   }
   var old=groupNameA(gid); if(!old||!newName||newName===old) return;
   DRAFT.products.forEach(function(p){ if(p.name===old) p.name=newName; });
+  if(DRAFT.brand_change_groups && DRAFT.brand_change_groups[old]!==undefined){ DRAFT.brand_change_groups[newName]=DRAFT.brand_change_groups[old]; delete DRAFT.brand_change_groups[old]; }
+  if(DRAFT.product_groups && DRAFT.product_groups[old]!==undefined){ DRAFT.product_groups[newName]=DRAFT.product_groups[old]; delete DRAFT.product_groups[old]; }
   recalcPackages(DRAFT); saveDraft(); renderAdminProducts(); renderAdminPackages();
 }
 function setGroupCategory(gid, cat){
@@ -1324,6 +1349,51 @@ function setGroupSpecial(gid, on){
   if(__pendingProduct && __pendingProduct.id===gid){ __pendingProduct.special=!!on; return; }
   var name=groupNameA(gid); if(!name) return;
   DRAFT.products.forEach(function(p){ if(p.name===name) p.special=!!on; });
+  saveDraft(); renderAdminProducts();
+}
+function fillPkgSettings(){
+  if(!DRAFT) return;
+  function sv(id,v){ var e=document.getElementById(id); if(e) e.value=v; }
+  sv("sOrderStart", (DRAFT.order_start_day!=null?DRAFT.order_start_day:25));
+  sv("sOrderEnd", (DRAFT.order_end_day!=null?DRAFT.order_end_day:30));
+  sv("sDelStart", (DRAFT.delivery_start_day!=null?DRAFT.delivery_start_day:1));
+  sv("sDelEnd", (DRAFT.delivery_end_day!=null?DRAFT.delivery_end_day:5));
+  sv("sEditLock", (DRAFT.edit_lock_days!=null?DRAFT.edit_lock_days:3));
+  sv("sFamMin", (DRAFT.family_min_total!=null?DRAFT.family_min_total:5000));
+  sv("sByoMinAmt", (DRAFT.byo_min_amount!=null?DRAFT.byo_min_amount:1500));
+  sv("sByoMinItems", (DRAFT.byo_min_items!=null?DRAFT.byo_min_items:5));
+  var bd=document.getElementById("sBrandDefault"); if(bd) bd.checked=!!DRAFT.brand_change_default;
+}
+function brandChangeAllowed(name){
+  if(!DRAFT) return false;
+  if(!name) return !!DRAFT.brand_change_default;
+  var m=DRAFT.brand_change_groups||{};
+  if(m[name] && m[name].brand_change_allowed!==undefined) return !!m[name].brand_change_allowed;
+  if(m[name]===true) return true;
+  if(m[name]===false) return false;
+  var p=DRAFT.product_groups||{};
+  if(p[name] && p[name].brand_change_allowed!==undefined) return !!p[name].brand_change_allowed;
+  if(p[name]===true) return true;
+  if(p[name]===false) return false;
+  return !!DRAFT.brand_change_default;
+}
+function setGroupBrandChange(gid, on){
+  if(__pendingProduct && __pendingProduct.id===gid){
+    __pendingProduct.brand_change_allowed=!!on;
+    var pn=__pendingProduct.name||"";
+    if(pn){
+      if(!DRAFT.brand_change_groups) DRAFT.brand_change_groups={};
+      if(!DRAFT.product_groups) DRAFT.product_groups={};
+      DRAFT.brand_change_groups[pn]={brand_change_allowed:!!on};
+      DRAFT.product_groups[pn]={brand_change_allowed:!!on};
+    }
+    return;
+  }
+  var name=groupNameA(gid); if(!name) return;
+  if(!DRAFT.brand_change_groups) DRAFT.brand_change_groups={};
+  if(!DRAFT.product_groups) DRAFT.product_groups={};
+  DRAFT.brand_change_groups[name]={brand_change_allowed:!!on};
+  DRAFT.product_groups[name]={brand_change_allowed:!!on};
   saveDraft(); renderAdminProducts();
 }
 function dailyOrderIds(){ if(!DRAFT) return []; if(!Array.isArray(DRAFT.daily_order)) return []; return DRAFT.daily_order; }
