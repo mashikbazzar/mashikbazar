@@ -295,7 +295,7 @@ footer{text-align:center;color:#6b7280;padding:16px 16px 90px;font-size:13px}
 </div>
 <div class="wrap">
 
-<div id="tab-shop">
+<div id="tab-shop" style="display:none">
 <div class="stickybar" id="searchBar"><div style="display:flex;gap:6px"><input class="search" id="q" placeholder="পণ্য খুঁজুন… যেমন: চাল, তেল, সাবান" oninput="renderShop()" style="flex:1"><button id="voiceBtn" class="ghost" style="padding:10px 14px;min-height:44px" onclick="startVoiceSearch()" aria-label="ভয়েসে খুঁজুন">🎤</button></div>
 <p id="voiceMsg" class="small" style="display:none;margin:6px 0 0;color:#374151"></p>
 </div>
@@ -305,27 +305,14 @@ footer{text-align:center;color:#6b7280;padding:16px 16px 90px;font-size:13px}
 <div id="shopPkgs"></div>
 <div id="specials"></div>
 <div id="needCalc"></div>
-<div id="offers"></div>
 <div id="list"></div>
-<div class="prizebanner" onclick="document.getElementById('fbBox').scrollIntoView({behavior:'smooth'})">💡 <b>নতুন আইডিয়া দিন, পুরস্কার জিতুন!</b><span>আমাদের সেবা কেমন? অ্যাপটি কেমন হলে আপনি আরও ভালোভাবে ব্যবহার করতে পারতেন? আপনার আইডিয়া জানান — সেরা আইডিয়ার জন্য থাকছে পুরস্কার!</span></div>
-<section class="adminbox" id="fbBox"><h2>💬 মতামত</h2>
-<p>আপনার অভিযোগ, পরামর্শ বা নতুন আইডিয়া জানান — অ্যাডমিন দেখে সমাধান করবেন। নতুন আইডিয়া দিলে সেরা আইডিয়ার জন্য পুরস্কার আছে!</p>
-<label>আপনার নাম</label><input id="fbName" placeholder="নাম লিখুন">
-<label>মোবাইল নম্বর</label><input id="fbPhone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel">
-<label>ধরন</label>
-<select id="fbType"><option>অভিযোগ</option><option>পরামর্শ</option><option>নতুন আইডিয়া</option><option>নতুন পণ্য চাই</option></select>
-<label>আপনার বার্তা</label><textarea id="fbMsg" rows="4" placeholder="এখানে লিখুন…"></textarea>
-<button class="primary" style="width:100%" onclick="sendFeedback()">পাঠান</button>
-<p id="fbOut" class="small"></p>
-</section>
 </div>
 
-<div id="tab-packages" style="display:none">
+<div id="tab-packages">
 <section><h2>📦 প্যাকেজ — পরিবার, কম্বো ও অনুষ্ঠান</h2>
 <div id="orderCyclePkg"></div>
 <p class="small">ট্যাবে চাপ দিলেই প্যাকেজের ভেতরের পণ্য দেখা যাবে। প্যাকেজে কোনো পণ্য না চাইলে মুছে দিন, পরিমাণ কমান-বাড়ান, নতুন পণ্য যোগ করুন — এটা শুধু আপনার প্যাকেজে বদলাবে, দোকানের আসল প্যাকেজ একই থাকবে।</p>
 <div id="pkgs"></div></section>
-<div id="byoBox" style="display:none" class="adminbox"></div>
 <section class="adminbox" id="pkgHowto" style="margin-top:12px"><h3>অর্ডার করবেন কীভাবে</h3><p><b>১.</b> প্যাকেজ বেছে নিন &nbsp;→&nbsp; <b>২.</b> কার্টে যোগ করুন &nbsp;→&nbsp; <b>৩.</b> WhatsApp-এ পাঠান</p><p class="small">প্যাকেজের ভেতরে পণ্য কমানো-বাড়ানো বা মুছে দেওয়া যাবে — শুধু আপনার প্যাকেজে বদলাবে। প্রশ্ন থাকলে WhatsApp করুন <b>01631421995</b>।</p></section>
 <div id="pkgDetail" style="display:none" class="adminbox">
 <h3 id="pkgDetailTitle"></h3>
@@ -360,6 +347,30 @@ footer{text-align:center;color:#6b7280;padding:16px 16px 90px;font-size:13px}
 <p><button class="add" onclick="saveSubscribe()">✅ সাবস্ক্রিপশন চালু করুন</button> <button class="ghost" onclick="closeSubscribe()">বাতিল</button></p>
 <p id="subMsg" class="small"></p>
 </div>
+<section class="adminbox" id="aboutUs" style="margin-top:12px"><h3>আমাদের সম্পর্কে</h3>
+<p><b>লক্ষ্য:</b> প্রতিটি পরিবারের পুরো মাসের বাজার একসাথে, ঘরে বসে পৌঁছে দেওয়া।</p>
+<p><b>উদ্দেশ্য:</b> বাজারে যাওয়ার সময় বাঁচানো — প্রবাসীর পরিবার, চাকরিজীবী পরিবার আর ব্যস্ত ব্যবসায়ীদের জন্য।</p>
+<p><b>মিশন:</b> সঠিক পণ্য, সঠিক ওজন, সঠিক দামে — মাসের বাজার আপনার দরজায়।</p>
+<p><b>ভিশন:</b> হবিগঞ্জের প্রতিটি পরিবারের মাসের বাজার হবে এক ক্লিকের কাজ।</p></section>
+<div class="prizebanner" onclick="document.getElementById('fbBox').scrollIntoView({behavior:'smooth'})">💡 <b>নতুন আইডিয়া দিন, পুরস্কার জিতুন!</b><span>আমাদের সেবা কেমন? অ্যাপটি কেমন হলে আপনি আরও ভালোভাবে ব্যবহার করতে পারতেন? আপনার আইডিয়া জানান — সেরা আইডিয়ার জন্য থাকছে পুরস্কার!</span></div>
+<section class="adminbox" id="fbBox"><h2>💬 মতামত</h2>
+<p>আপনার অভিযোগ, পরামর্শ বা নতুন আইডিয়া জানান — অ্যাডমিন দেখে সমাধান করবেন। নতুন আইডিয়া দিলে সেরা আইডিয়ার জন্য পুরস্কার আছে!</p>
+<label>আপনার নাম</label><input id="fbName" placeholder="নাম লিখুন">
+<label>মোবাইল নম্বর</label><input id="fbPhone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel">
+<label>ধরন</label>
+<select id="fbType"><option>অভিযোগ</option><option>পরামর্শ</option><option>নতুন আইডিয়া</option><option>নতুন পণ্য চাই</option></select>
+<label>আপনার বার্তা</label><textarea id="fbMsg" rows="4" placeholder="এখানে লিখুন…"></textarea>
+<button class="primary" style="width:100%" onclick="sendFeedback()">পাঠান</button>
+<p id="fbOut" class="small"></p>
+</section>
+</div>
+
+<div id="tab-byo" style="display:none">
+<div id="byoBox" class="adminbox"></div>
+</div>
+
+<div id="tab-offers" style="display:none">
+<section><h2>🎉 অফার</h2><div id="offers"></div></section>
 </div>
 
 <div id="tab-cart" style="display:none">
@@ -419,9 +430,9 @@ footer{text-align:center;color:#6b7280;padding:16px 16px 90px;font-size:13px}
 <div style="display:flex;gap:6px;padding:8px 12px calc(16px + env(safe-area-inset-bottom,0px))"><input id="chatInput" placeholder="এখানে লিখুন…" style="flex:1;margin:0" onkeydown="if(event.key==='Enter')sendChat()"><button class="primary" onclick="sendChat()">পাঠান</button></div>
 </div>
 <nav class="bottomnav">
-<button id="nav-shop" class="on" onclick="showTab('shop');showProducts()"><span class="navic">🛒</span><span class="navlb">দোকান</span></button>
-<button id="nav-cats" onclick="showTab('shop');showCats()"><span class="navic">📂</span><span class="navlb">ক্যাটাগরি</span></button>
-<button id="nav-packages" onclick="showTab('packages')"><span class="navic">📦</span><span class="navlb">প্যাকেজ</span></button>
+<button id="nav-packages" class="on" onclick="showTab('packages')"><span class="navic">📦</span><span class="navlb">প্যাকেজ</span></button>
+<button id="nav-byo" onclick="showTab('byo')"><span class="navic">🧺</span><span class="navlb">নিজের প্যাকেজ</span></button>
+<button id="nav-offers" onclick="showTab('offers')"><span class="navic">🎉</span><span class="navlb">অফার</span></button>
 <button id="nav-orders" onclick="showTab('orders')"><span class="navic">📋</span><span class="navlb">আমার অর্ডার</span></button>
 </nav>
 
@@ -542,7 +553,7 @@ function brandSelectHtml(p, fnName, arg){
 }
 function chgCartBrand(oldId, newId){ oldId=parseInt(oldId,10); newId=parseInt(newId,10); if(oldId===newId||!cart[oldId]) return; cart[newId]=(cart[newId]||0)+cart[oldId]; delete cart[oldId]; saveCart(); renderCart(); renderShop(); }
 /* ---- back button: আগের পর্দায় যাবে, অ্যাপ থেকে বের হবে না ---- */
-var curTab="shop", __histInit=false, __inPop=false, __topView=null;
+var curTab="packages", __histInit=false, __inPop=false, __topView=null;
 function __histPush(view, tab, rootTab){
   try{
     if(!__histInit){ history.replaceState({v:"root",tab:(rootTab!==undefined?rootTab:curTab)}, ""); __histInit=true; }
@@ -562,20 +573,22 @@ window.addEventListener("popstate", function(e){
   if(v!=="chat" && cp && cp.style.display==="flex") toggleChat(false);
   if(v!=="pkgDetail" && detailPkgId!==null) closePkgDetail(true);
   if(v!=="subBox" && subPkgId!==null) closeSubscribe(true);
-  if(v!=="byoBox"){ var _bb=document.getElementById("byoBox"); if(_bb) _bb.style.display="none"; }
-  showTab((st&&st.tab)||"shop");
+  showTab((st&&st.tab)||"packages");
   __inPop=false;
 });
 function showTab(t){
+  if(t==="shop") t="packages";
   var oldTab=curTab;
   if(t!==oldTab && !__inPop) __histPush("tab", t, oldTab);
   curTab=t;
-  ["shop","packages","cart","orders"].forEach(function(x){
+  ["shop","packages","byo","offers","cart","orders"].forEach(function(x){
     document.getElementById("tab-"+x).style.display = (x===t)?"block":"none";
     var nb=document.getElementById("nav-"+x); if(nb) nb.classList.toggle("on", x===t);
   });
   if(t==="cart") renderCart();
   if(t==="orders") renderMyOrders();
+  if(t==="byo") renderByo();
+  if(t==="offers") renderOffers();
   logVisit("tab", t);
 }
 function setView(v){ view="list"; renderShop(); }
@@ -858,8 +871,8 @@ function renderByo(){
   }).join("");
   b.innerHTML='<h3>🧺 নিজের প্যাকেজ বানান</h3><p class="small">নিজের পছন্দের পণ্য দিয়ে নিজের প্যাকেজ সাজান। এটা প্যাকেজ হিসেবে অর্ডার হবে — খুচরা অর্ডার নয়।</p>'+prog+(rows||'<p class="small">এখনো কিছু যোগ করা হয়নি — নিচের তালিকা থেকে যোগ করুন।</p>')+'<button id="byoOrderBtn" class="add" style="background:#1a7a3a;font-size:19px;padding:14px"'+((okN&&okA)?'':' disabled')+' onclick="byoToCart()">📦 নিজের প্যাকেজ অর্ডার করুন</button> <button class="ghost" style="width:100%;margin-top:8px" onclick="closeByo()">বন্ধ করুন</button><h4 style="margin-top:14px">পণ্য বাছুন</h4>'+pick;
 }
-function openByo(){ showTab("packages"); var b=document.getElementById("byoBox"); if(b){ b.style.display="block"; } renderByo(); if(__topView!=="byoBox") __histPush("byoBox"); }
-function closeByo(){ var b=document.getElementById("byoBox"); if(b) b.style.display="none"; }
+function openByo(){ showTab("byo"); renderByo(); }
+function closeByo(){ showTab("packages"); }
 function byoToCart(){
   var st=pkgSettings(); var t=byoTotals();
   if(t.n<st.byo_min_items||t.total<st.byo_min_amount) return;
@@ -871,7 +884,7 @@ function byoToCart(){
   window.__pkgKind="byo";
   window.__pkgEdited=true;
   byoSel={};
-  saveCart(); renderCart(); closeByo(); showTab("cart");
+  saveCart(); renderCart(); showTab("cart");
 }
 
 function renderShop(){
@@ -1102,6 +1115,7 @@ function chgDetailCount(d){
   renderPkgDetail();
 }
 function openPkgDetail(id){
+  showTab("packages");
   var pkg=null; DATA.packages.forEach(function(p){ if(p.id===id) pkg=p; }); if(!pkg) return;
   detailPkgId=id;
   detailCount=pkgScaleOf(pkg).base;
@@ -1339,10 +1353,8 @@ function offerWhen(o){
 }
 function renderOffers(){
   var el=document.getElementById("offers"); if(!el) return;
-  var q=(document.getElementById("q")||{}).value||"";
-  if(q || cat!=="সব" || catView || dailyView){ el.innerHTML=""; return; }
   var list=(DATA.offers||[]).filter(offerActive);
-  if(!list.length){ el.innerHTML=""; return; }
+  if(!list.length){ el.innerHTML='<p class="small">এখন কোনো অফার নেই।</p>'; return; }
   el.innerHTML='<div style="background:#fef3c7;border:2px solid #d4a017;border-radius:14px;padding:12px 14px;margin:0 0 10px"><div style="font-weight:800;color:#92400e;font-size:16px">🎉 অফার</div>'+list.map(function(o){
     var w=offerWhen(o);
     return '<div style="background:#fff;border-radius:10px;padding:10px;margin-top:8px"><b>'+esc(o.title||"")+'</b><div style="font-size:14px;color:#444">'+esc(o.text||"")+'</div>'+(w?'<div style="font-size:12px;color:#92400e">'+w+'</div>':"")+'</div>';
@@ -2197,7 +2209,7 @@ function doInstall(){
 if("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 showInstallBanner();
 // ---- in-app update: new version prompt (v56) ----
-var APP_VER_NUM=77;
+var APP_VER_NUM=78;
 setTimeout(function(){var s=document.getElementById("splash");if(!s)return;s.classList.add("hide");setTimeout(function(){s.remove();},500);},2000);
 var PENDING_VER=0;
 function showUpdateBanner(){ var b=document.getElementById("updateBanner"); if(b) b.style.display="block"; }
