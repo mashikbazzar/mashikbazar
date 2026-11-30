@@ -2350,8 +2350,9 @@ function doInstall(){
 if("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 showInstallBanner();
 // ---- in-app update: new version prompt (v56) ----
-var APP_VER_NUM=82;
-function hideSplash(){ try{ var s=document.getElementById("splash"); if(!s) return; s.classList.add("hide"); setTimeout(function(){ try{ s.remove(); }catch(e){} },500); }catch(e){} }
+var APP_VER_NUM=83;
+var __splashAt=Date.now();
+function hideSplash(){ try{ var s=document.getElementById("splash"); if(!s) return; var wait=1200-(Date.now()-__splashAt); if(wait>0){ setTimeout(function(){ hideSplash(); },wait); return; } s.classList.add("hide"); setTimeout(function(){ try{ s.remove(); }catch(e){} },500); }catch(e){} }
 setTimeout(function(){ hideSplash(); },1500);
 var PENDING_VER=0;
 function showUpdateBanner(){ var b=document.getElementById("updateBanner"); if(b) b.style.display="block"; }
